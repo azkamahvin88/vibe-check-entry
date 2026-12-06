@@ -21,6 +21,17 @@ def main() -> int:
         path = "entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
+
+    # Self-check (reviser): read the file back and verify it byte-exact.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        actual = f.read()
+    if len(LINE) < 1 or len(LINE) > 199:
+        print(f"self-check failed: line length {len(LINE)} outside 1-199", file=sys.stderr)
+        return 1
+    if actual != LINE + "\n":
+        print("self-check failed: entry.txt does not match LINE", file=sys.stderr)
+        return 1
+    print(f"wrote {path} ({len(LINE)} chars) — self-check passed")
     return 0
 
 
